@@ -1,15 +1,13 @@
 # language: es
-Característica: Inicio de sesion en Sauce Labs Sample App
+Característica: Login en SauceLabs
 
-  Como usuario de la app movil de Sauce Labs
-  Quiero iniciar sesion con credenciales validas
-  Para acceder al catalogo de productos
+  @login
+  Escenario: Inicio de sesión exitoso
+    Dado que me encuentro en la aplicación de SauceLabs
+    Cuando ingresa mi usuario "<USUARIO>" y contraseña "<PASSWORD>"
+    Y hago clic en el botón Login
+    Entonces valido que carguen correctamente los productos en la galería
 
-  @SauceLabsLogin @Smoke
-  Escenario: Login exitoso con credenciales validas
-    Dado ingreso al aplicativo "saucelabs"
-    Cuando ingreso el usuario "standard_user"
-    Y ingreso la clave "secret_sauce"
-    Y hago clic en LOGIN
-    Entonces valido el login OK
-    Y cierro el aplicativo "com.swaglabsmobileapp"
+    Ejemplos:
+      | USUARIO           | PASSWORD     |
+      | dany condor solano| solano088    |

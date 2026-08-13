@@ -1,54 +1,32 @@
 package com.nttdata.stepsdefinitions;
 
-import com.nttdata.steps.SauceLabsLoginSteps;
-import com.nttdata.support.ScreenshotAttacher;
-import io.cucumber.java.Before;
-import io.cucumber.java.Scenario;
-import io.cucumber.java.en.And;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
+import com.nttdata.steps.SauceLabsSteps;
+import io.cucumber.java.es.Cuando;
+import io.cucumber.java.es.Dado;
+import io.cucumber.java.es.Entonces;
 
-import static org.junit.Assert.assertTrue;
-
-/**
- * Step definitions especificos del login de Sauce Labs.
- * <p>
- * NO contiene el step "Given ingreso al aplicativo...": ese step es
- * generico y vive en {@link AppConfigStepsDefs}, reutilizable para
- * cualquier app.
- */
 public class SauceLabsStepDefs {
 
-    private final SauceLabsLoginSteps sauceLabsLoginSteps = new SauceLabsLoginSteps();
+    SauceLabsSteps sauceLabsSteps = new SauceLabsSteps();
 
-    private Scenario scenario;
-
-    @Before
-    public void configurarScenario(Scenario scenario) {
-        this.scenario = scenario;
+    @Dado("que me encuentro en la aplicación de SauceLabs")
+    public void que_me_encuentro_en_la_aplicación_de_sauce_labs() {
+        // Esto inicializa la app y hace clic en el menú hamburguesa y luego en Login
+        sauceLabsSteps.abrirMenuLogin();
     }
 
-    @When("ingreso el usuario {string}")
-    public void ingreso_el_usuario(String usuario) {
-        sauceLabsLoginSteps.ingresarUsuario(usuario);
+    @Cuando("ingresa mi usuario {string} y contraseña {string}")
+    public void ingresa_mi_usuario_y_contraseña(String user, String password) {
+        sauceLabsSteps.ingresarCredenciales(user, password);
     }
 
-    @And("ingreso la clave {string}")
-    public void ingreso_la_clave(String clave) {
-        sauceLabsLoginSteps.ingresarClave(clave);
+    @Cuando("hago clic en el botón Login")
+    public void hago_clic_en_el_botón_login() {
+        sauceLabsSteps.clicBotonLogin();
     }
 
-    @And("hago clic en LOGIN")
-    public void hago_clic_en_login() {
-        sauceLabsLoginSteps.clicEnLogin();
-        ScreenshotAttacher.attach(scenario, "Despues de hacer login");
-    }
-
-    @Then("valido el login OK")
-    public void valido_el_login_ok() {
-        assertTrue(
-                "No se encontro la pantalla de productos: el login no fue exitoso",
-                sauceLabsLoginSteps.loginFueExitoso()
-        );
+    @Entonces("valido que carguen correctamente los productos en la galería")
+    public void valido_que_carguen_correctamente_los_productos_en_la_galería() {
+        sauceLabsSteps.validarGaleria();
     }
 }

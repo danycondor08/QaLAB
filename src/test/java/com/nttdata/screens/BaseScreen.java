@@ -1,37 +1,40 @@
 package com.nttdata.screens;
 
-import com.nttdata.driver.AppiumDriverManager;
-import io.appium.java_client.android.AndroidDriver;
+import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-/**
- * Clase base para todas las pantallas (Screens / Page Objects).
- * <p>
- * Una "Screen" NUNCA levanta ni cierra la aplicacion: solo sabe
- * interactuar con los elementos que ve en pantalla. El ciclo de
- * vida del driver es responsabilidad exclusiva de
- * {@link AppiumDriverManager}.
- */
-public abstract class BaseScreen {
+public class BaseScreen {
+    protected AppiumDriver driver;
+    protected WebDriverWait wait;
 
-    protected static final Duration TIMEOUT = Duration.ofSeconds(20);
-
-    /**
-     * Obtiene el driver de la sesion activa. Siempre se pide "al vuelo"
-     * (nunca se guarda como campo) para evitar quedarse con una
-     * referencia a una sesion ya cerrada.
-     */
-    protected AndroidDriver driver() {
-        return AppiumDriverManager.getInstance().getDriver();
+    public BaseScreen(AppiumDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        PageFactory.initElements(new AppiumFieldDecorator(driver, Duration.ofSeconds(15)), this);
     }
 
-    protected WebElement waitForVisible(By locator) {
-        return new WebDriverWait(driver(), TIMEOUT)
-                .until(ExpectedConditions.presenceOfElementLocated(locator));
+    protected WebElement waitForElementVisible(WebElement element) {
+        return (WebElement) wait.until(ExpectedConditions.visibilityOf(element));
+    }
+
+    protected void click(WebElement element) {
+        waitForElementVisible(element).click();
+    }
+
+    protected void sendKeys(WebElement element, String text) {
+        WebElement el = waitForElementVisible(element);
+        el.clear();
+        el.sendKeys(text);
+    }
+
+    protected WebElement find(By locator) {
+        return driver.findElement(locator);
     }
 }
